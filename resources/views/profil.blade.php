@@ -1,3 +1,4 @@
+{{--
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -20,3 +21,15 @@
 </body>
 
 </html>
+--}}
+@extends('layouts.app')
+@section('title', 'Accueil')
+@section('content')
+    <div class="card">
+        <h1>Profil de {{ $nom }}</h1>
+        <p><strong>Âge :</strong> {{ $age }} ans</p>
+        <p><strong>Ville :</strong> {{ $ville }}</p> @if ($age >= 18) <p style="color: green;">Vous êtes majeur</p>
+        @else <p style="color: orange;">Vous êtes mineur</p> @endif
+    </div>
+@endsection
+

@@ -1,38 +1,35 @@
 <?php
 
-//c'est le fichier de routage de l'application
 
-
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
-
-route :: get ("/hello", function () {
-    return "Hello World";
-
-});
-// tebe3 tp
-Route::get('/home', function () { return view('home'); });
-Route::get('/profil', function () { return view('profil', [ 'nom' => 'Alice', 'age' => 25, 'ville' => 'Paris' ]); });
-Route::get('/produits', function () { $produits = [ ['nom' => 'Ordinateur', 'prix' => 899], ['nom' => 'Souris', 'prix' => 25], ['nom' => 'Clavier', 'prix' => 65], ['nom' => 'Écran', 'prix' => 299], ]; return view('produits', ['produits' => $produits]); });
-Route::get('/contact', function () { return view('contact'); });
-
-
-
-
+use App\Http\Controllers\PageController;
+////Route::get('/', function () {
+////    return view('welcome');
+////});
+//
+//route :: get ("/hello", function () {
+//    return "Hello World";
+//
+//});
+//// tebe3 tp
+//Route::get('/home', function () { return view('home'); });
+//Route::get('/profil', function () { return view('profil', [ 'nom' => 'Alice', 'age' => 25, 'ville' => 'Paris' ]); });
+//Route::get('/produits', function () { $produits = [ ['nom' => 'Ordinateur', 'prix' => 899], ['nom' => 'Souris', 'prix' => 25], ['nom' => 'Clavier', 'prix' => 65], ['nom' => 'Écran', 'prix' => 299], ]; return view('produits', ['produits' => $produits]); });
+////Route::get('/contact', function () { return view('contact'); });
+//
+//// Redirige / vers la liste des tâches
 
 
 
+// TP3
+Route::get('/', fn() => redirect()->route('tasks.index'));
 
+// Redirige / vers la liste des tâches
+Route::get('/', fn() => redirect()->route('tasks.index'));
 
-
-
-
-
-
-
+// Génère automatiquement les 7 routes CRUD
+Route::resource('tasks', TaskController::class);
 
 
 
@@ -41,17 +38,30 @@ Route::get('/contact', function () { return view('contact'); });
 
 
 
-route :: get ("/about", function (){
 
-return "<h1> Hello World </h1>
-          <p> This is my first Laravel application </p>
-          <ul>
-          <li>PHP</li>
-          <li>Laravel</li>
-          <li>MySQL</li>
-          </ul>
-          ";
-}) ;
+
+
+
+
+
+
+
+
+
+
+
+
+//route :: get ("/about", function (){
+//
+//return "<h1> Hello World </h1>
+//          <p> This is my first Laravel application </p>
+//          <ul>
+//          <li>PHP</li>
+//          <li>Laravel</li>
+//          <li>MySQL</li>
+//          </ul>
+//          ";
+//}) ;
 
 
 Route::get ("/user/{nom}", function ($nom){
@@ -97,3 +107,29 @@ Route::get('/equipe/{membre?}', function ($membre = null) {
 
     return "Ce membre n'existe pas";
 });
+Route::get('/home', function () {
+    return view('home');
+});
+Route::get('/profil', function () {
+    return view('profil', [
+        'nom' => 'Alice',
+        'age' => 25,
+        'ville' => 'Paris'
+    ]);
+});
+Route::get('/produits', function () {
+    $produits = [
+        ['nom' => 'Ordinateur', 'prix' => 899],
+        ['nom' => 'Souris', 'prix' => 25],
+        ['nom' => 'Clavier', 'prix' => 65],
+        ['nom' => 'Écran', 'prix' => 299],
+    ];
+    return view('produits', ['produits' => $produits]);
+});
+
+
+
+Route::get('/', [PageController::class, 'home']);
+Route::get('/about', [PageController::class, 'about']);
+Route::get('/contact', [PageController::class, 'contact']);
+Route::get('/services', [PageController::class, 'services']);
