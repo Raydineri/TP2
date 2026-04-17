@@ -55,24 +55,38 @@ class TaskController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+    // Afficher le formulaire de modification
     public function edit(Task $task)
     {
-        //
+        return view('tasks.edit', compact('task'));
     }
 
     /**
      * Update the specified resource in storage.
      */
+    // UPDATE tasks SET title=?, completed=? WHERE id=?
     public function update(Request $request, Task $task)
     {
-        //
+        $request->validate(['title' => 'required|min:3|max:255']);
+        $task->update([
+            'title' => $request->title,
+            'description' => $request->description,
+            'completed' => $request->has('completed'),
+        ]);
+        return redirect()->route('tasks.index')
+            ->with('success', 'Tâche modifiée !');
     }
+
 
     /**
      * Remove the specified resource from storage.
      */
+    // DELETE FROM tasks WHERE id = ?
     public function destroy(Task $task)
     {
-        //
+        $task->delete();
+        return redirect()->route('tasks.index')
+            ->with('success', 'Tâche supprimée !');
     }
+
 }
